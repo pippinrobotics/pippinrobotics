@@ -38,10 +38,20 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet">
+  <link rel="preload" href="fonts/HubotSans-Medium-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <script>document.documentElement.classList.add('js');</script>
 
   <style>
+    /* Wordmark only: Hubot Sans Medium, cut down to Basic Latin from fonts/HubotSans-VariableFont_wdth,wght.ttf */
+    @font-face {
+      font-family: 'Hubot Sans';
+      src: url('fonts/HubotSans-Medium-latin.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       color-scheme: dark;
 
@@ -75,6 +85,7 @@
       --font-display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
       --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+      --font-logo: 'Hubot Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
       --max: 1120px;
       --gutter: var(--s-5);
@@ -159,10 +170,12 @@
       display: inline-flex;
       align-items: center;
       gap: var(--s-3);
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+      font-family: var(--font-logo);
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       white-space: nowrap;
     }
 
@@ -283,6 +296,20 @@
       /* Hard stops only: this draws square dots, not a visible gradient */
       background-image: linear-gradient(90deg, var(--border) 8px, transparent 8px);
       background-size: 12px 8px;
+    }
+
+    /* With motion allowed, script rebuilds the row as real cells and runs the lit LEDs along it */
+    .pixel-rule.is-live {
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .pixel-rule.is-live::after {
+      display: none;
+    }
+
+    .pixel-rule.is-live span {
+      background: var(--border);
     }
 
     .bg-blue {
@@ -487,6 +514,12 @@
 
       .brand {
         gap: var(--s-2);
+        font-size: 0.875rem;
+        letter-spacing: 0.06em;
+      }
+
+      .brand .mark {
+        height: 20px;
       }
 
       .site-nav {
@@ -676,8 +709,67 @@
         cards.forEach(function (card) { card.classList.add('is-on'); });
       }
 
-      // Hero mark: once it has powered on, one block at a time briefly flashes a colour.
       if (reduce) return;
+
+      // Pixel divider: every few seconds the four lit LEDs run a lap along the row, one cell
+      // per tick with a faint trail, then come back to rest at the start.
+      var rule = document.querySelector('.pixel-rule');
+      if (rule) {
+        var tones = ['--led-blue', '--led-green', '--led-yellow', '--led-orange'];
+        var cells = [];
+        var head = 3;
+        var running = false;
+        var onScreen = true;
+
+        var paint = function () {
+          var n = cells.length;
+          cells.forEach(function (cell) { cell.style.background = ''; cell.style.opacity = ''; });
+          tones.forEach(function (tone, k) {
+            cells[(head - 3 + k + n) % n].style.background = 'var(' + tone + ')';
+          });
+          if (running) {
+            var trail = cells[(head - 4 + n) % n];
+            trail.style.background = 'var(' + tones[0] + ')';
+            trail.style.opacity = '0.35';
+          }
+        };
+
+        var build = function () {
+          var n = Math.floor((rule.clientWidth + 4) / 12);
+          if (n < 8 || n === cells.length) return;
+          rule.textContent = '';
+          cells = [];
+          for (var i = 0; i < n; i++) cells.push(rule.appendChild(document.createElement('span')));
+          head = 3;
+          paint();
+        };
+
+        var lap = function () {
+          if (!onScreen || document.hidden) { setTimeout(lap, 1000); return; }
+          running = true;
+          var left = cells.length;
+          var step = function () {
+            head = (head + 1) % cells.length;
+            left -= 1;
+            if (left <= 0) { running = false; head = 3; }
+            paint();
+            setTimeout(left > 0 ? step : lap, left > 0 ? 45 : 3200);
+          };
+          step();
+        };
+
+        rule.classList.add('is-live');
+        build();
+        window.addEventListener('resize', build);
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            onScreen = entries[0].isIntersecting;
+          }).observe(rule);
+        }
+        setTimeout(lap, 1600);
+      }
+
+      // Hero mark: once it has powered on, one block at a time briefly flashes a colour.
       var blocks = document.querySelectorAll('.led-panel .on');
       var colours = ['--led-blue', '--led-green', '--led-yellow', '--led-orange'];
       var last = -1;
