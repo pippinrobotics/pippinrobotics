@@ -167,9 +167,8 @@
     }
 
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--s-3);
+      display: inline-block;
+      padding-block: var(--s-2);
       font-family: var(--font-logo);
       font-size: 1.05rem;
       font-weight: 500;
@@ -177,11 +176,6 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       white-space: nowrap;
-    }
-
-    .brand .mark {
-      height: 24px;
-      width: auto;
     }
 
     .site-nav {
@@ -328,91 +322,89 @@
       background: var(--led-orange);
     }
 
-    /* Cards */
+    /* Principles: ruled rows, each numbered with a dot-matrix numeral on the logo's grid */
     .principles .wrap {
       padding-bottom: var(--s-9);
     }
 
-    .cards {
+    .principle-list {
       list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--s-4);
     }
 
-    .card {
-      display: flex;
-      flex-direction: column;
-      gap: var(--s-5);
-      padding: var(--s-6);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
+    .principle {
+      display: grid;
+      grid-template-columns: 68px minmax(0, 1fr) minmax(0, 1.35fr);
+      grid-template-areas: "num title body";
+      align-items: start;
+      column-gap: var(--s-7);
+      padding-block: var(--s-7);
+      border-top: 1px solid var(--border);
       scroll-margin-top: calc(var(--header-h) + var(--s-5));
     }
 
-    .card-meta {
-      display: flex;
-      align-items: center;
-      gap: var(--s-3);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 500;
-      line-height: 1;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
+    .principle:first-child {
+      padding-top: 0;
+      border-top: 0;
     }
 
-    /* 2 x 2 LED marker: card N lights N cells in its own colour */
-    .led-2x2 {
-      display: grid;
-      grid-template-columns: repeat(2, 6px);
-      grid-auto-rows: 6px;
-      gap: 2px;
+    .principle:last-child {
+      padding-bottom: 0;
     }
 
-    .led-2x2 i {
-      border-radius: 1px;
-      background: var(--border);
+    .px-num {
+      grid-area: num;
+      display: block;
+      color: var(--c);
     }
 
-    .led-2x2 i.lit {
-      background: var(--c);
+    .px-num .grid {
+      opacity: 0.6;
     }
 
+    .px-num .on rect {
+      fill: currentColor;
+    }
+
+    /* Lit pixels scan on row by row as the principle scrolls into view */
     @media (prefers-reduced-motion: no-preference) {
-      .js .card:not(.is-on) .led-2x2 i.lit {
-        background: var(--border);
+      .js .principle:not(.is-on) .px-num .on rect {
+        fill: transparent;
       }
 
-      .led-2x2 i:nth-child(2) {
-        transition: background-color 0s 0.12s;
+      .px-num .on .r1 {
+        transition: fill 0s 0.08s;
       }
 
-      .led-2x2 i:nth-child(3) {
-        transition: background-color 0s 0.24s;
+      .px-num .on .r2 {
+        transition: fill 0s 0.16s;
       }
 
-      .led-2x2 i:nth-child(4) {
-        transition: background-color 0s 0.36s;
+      .px-num .on .r3 {
+        transition: fill 0s 0.24s;
+      }
+
+      .px-num .on .r4 {
+        transition: fill 0s 0.32s;
       }
     }
 
-    .card h2 {
+    .principle h2 {
+      grid-area: title;
       font-family: var(--font-display);
-      font-size: 1.5rem;
+      font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem);
       font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
     }
 
-    .card p {
-      margin-top: var(--s-3);
+    .principle p {
+      grid-area: body;
+      max-width: 54ch;
+      font-size: 1.0625rem;
       color: var(--muted);
     }
 
-    .card strong {
+    .principle strong {
       font-weight: 500;
       color: var(--text);
     }
@@ -493,17 +485,28 @@
       }
     }
 
-    @media (max-width: 719px) {
-      .cards {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .card {
-        padding: var(--s-5);
+    @media (max-width: 899px) {
+      .principle {
+        grid-template-columns: 68px minmax(0, 1fr);
+        grid-template-areas: "num title" "num body";
+        column-gap: var(--s-6);
+        row-gap: var(--s-3);
+        padding-block: var(--s-6);
       }
 
       .principles .wrap {
         padding-bottom: var(--s-8);
+      }
+    }
+
+    @media (max-width: 559px) {
+      .principle {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "num" "title" "body";
+      }
+
+      .px-num {
+        margin-bottom: var(--s-2);
       }
     }
 
@@ -513,13 +516,7 @@
       }
 
       .brand {
-        gap: var(--s-2);
-        font-size: 0.875rem;
-        letter-spacing: 0.06em;
-      }
-
-      .brand .mark {
-        height: 20px;
+        font-size: 0.9375rem;
       }
 
       .site-nav {
@@ -544,16 +541,14 @@
       <path
         d="M3 0H37A3 3 0 0 1 40 3V37A3 3 0 0 1 37 40H3A3 3 0 0 1 0 37V3A3 3 0 0 1 3 0ZM47 0H81A3 3 0 0 1 84 3V37A3 3 0 0 1 81 40H47A3 3 0 0 1 44 37V3A3 3 0 0 1 47 0ZM91 0H125A3 3 0 0 1 128 3V37A3 3 0 0 1 125 40H91A3 3 0 0 1 88 37V3A3 3 0 0 1 91 0ZM135 0H160A12 12 0 0 1 172 12V37A3 3 0 0 1 169 40H135A3 3 0 0 1 132 37V3A3 3 0 0 1 135 0ZM3 44H37A3 3 0 0 1 40 47V81A3 3 0 0 1 37 84H3A3 3 0 0 1 0 81V47A3 3 0 0 1 3 44ZM135 44H169A3 3 0 0 1 172 47V81A3 3 0 0 1 169 84H135A3 3 0 0 1 132 81V47A3 3 0 0 1 135 44ZM3 88H37A3 3 0 0 1 40 91V125A3 3 0 0 1 37 128H3A3 3 0 0 1 0 125V91A3 3 0 0 1 3 88ZM47 88H81A3 3 0 0 1 84 91V125A3 3 0 0 1 81 128H47A3 3 0 0 1 44 125V91A3 3 0 0 1 47 88ZM91 88H125A3 3 0 0 1 128 91V125A3 3 0 0 1 125 128H91A3 3 0 0 1 88 125V91A3 3 0 0 1 91 88ZM135 88H169A3 3 0 0 1 172 91V116A12 12 0 0 1 160 128H135A3 3 0 0 1 132 125V91A3 3 0 0 1 135 88ZM3 132H37A3 3 0 0 1 40 135V169A3 3 0 0 1 37 172H3A3 3 0 0 1 0 169V135A3 3 0 0 1 3 132ZM3 176H37A3 3 0 0 1 40 179V213A3 3 0 0 1 37 216H3A3 3 0 0 1 0 213V179A3 3 0 0 1 3 176Z" />
     </symbol>
+    <pattern id="px-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" rx="1" fill="#262626" />
+    </pattern>
   </svg>
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Pippin Robotics home">
-        <svg class="mark" viewBox="0 0 172 216" width="19" height="24" aria-hidden="true" focusable="false">
-          <use href="#pippin-mark" />
-        </svg>
-        <span>Pippin Robotics</span>
-      </a>
+      <a class="brand" href="/" aria-label="Pippin Robotics home">Pippin Robotics</a>
       <nav class="site-nav" aria-label="Main">
         <a href="#mission">Mission</a>
         <a href="#approach">Approach</a>
@@ -611,66 +606,46 @@
           <span class="bg-orange"></span>
         </div>
 
-        <ol class="cards">
-          <li class="card" id="mission" style="--c: var(--led-blue)">
-            <div class="card-meta" aria-hidden="true">
-              <span class="led-2x2"><i class="lit"></i><i></i><i></i><i></i></span>
-              <span>01</span>
-            </div>
-            <div>
-              <h2>Fits the home</h2>
-              <p>
+        <ol class="principle-list">
+          <li class="principle" id="mission" style="--c: var(--led-blue)">
+            <svg class="px-num" viewBox="0 0 68 48" width="68" height="48" aria-hidden="true" focusable="false"><rect class="grid" x="0" width="28" height="48" fill="url(#px-grid)" /><rect class="grid" x="40" width="28" height="48" fill="url(#px-grid)" /><g class="on"><rect class="r0" x="0" y="0" width="8" height="8" rx="1" /><rect class="r0" x="10" y="0" width="8" height="8" rx="1" /><rect class="r0" x="20" y="0" width="8" height="8" rx="1" /><rect class="r1" x="0" y="10" width="8" height="8" rx="1" /><rect class="r1" x="20" y="10" width="8" height="8" rx="1" /><rect class="r2" x="0" y="20" width="8" height="8" rx="1" /><rect class="r2" x="20" y="20" width="8" height="8" rx="1" /><rect class="r3" x="0" y="30" width="8" height="8" rx="1" /><rect class="r3" x="20" y="30" width="8" height="8" rx="1" /><rect class="r4" x="0" y="40" width="8" height="8" rx="1" /><rect class="r4" x="10" y="40" width="8" height="8" rx="1" /><rect class="r4" x="20" y="40" width="8" height="8" rx="1" /><rect class="r0" x="50" y="0" width="8" height="8" rx="1" /><rect class="r1" x="40" y="10" width="8" height="8" rx="1" /><rect class="r1" x="50" y="10" width="8" height="8" rx="1" /><rect class="r2" x="50" y="20" width="8" height="8" rx="1" /><rect class="r3" x="50" y="30" width="8" height="8" rx="1" /><rect class="r4" x="40" y="40" width="8" height="8" rx="1" /><rect class="r4" x="50" y="40" width="8" height="8" rx="1" /><rect class="r4" x="60" y="40" width="8" height="8" rx="1" /></g></svg>
+            <h2>Fits the home</h2>
+            <p>
                 <strong>Designed to occupy, not dominate.</strong> A robot deployed in a residence cannot permanently
                 claim living space. Pippin is engineered for minimal footprint at rest, compact storage, and rapid
                 transition to operational readiness. No dedicated room. No permanent installation.
               </p>
-            </div>
           </li>
 
-          <li class="card" style="--c: var(--led-green)">
-            <div class="card-meta" aria-hidden="true">
-              <span class="led-2x2"><i class="lit"></i><i class="lit"></i><i></i><i></i></span>
-              <span>02</span>
-            </div>
-            <div>
-              <h2>Coexistence at rest</h2>
-              <p>
+          <li class="principle" style="--c: var(--led-green)">
+            <svg class="px-num" viewBox="0 0 68 48" width="68" height="48" aria-hidden="true" focusable="false"><rect class="grid" x="0" width="28" height="48" fill="url(#px-grid)" /><rect class="grid" x="40" width="28" height="48" fill="url(#px-grid)" /><g class="on"><rect class="r0" x="0" y="0" width="8" height="8" rx="1" /><rect class="r0" x="10" y="0" width="8" height="8" rx="1" /><rect class="r0" x="20" y="0" width="8" height="8" rx="1" /><rect class="r1" x="0" y="10" width="8" height="8" rx="1" /><rect class="r1" x="20" y="10" width="8" height="8" rx="1" /><rect class="r2" x="0" y="20" width="8" height="8" rx="1" /><rect class="r2" x="20" y="20" width="8" height="8" rx="1" /><rect class="r3" x="0" y="30" width="8" height="8" rx="1" /><rect class="r3" x="20" y="30" width="8" height="8" rx="1" /><rect class="r4" x="0" y="40" width="8" height="8" rx="1" /><rect class="r4" x="10" y="40" width="8" height="8" rx="1" /><rect class="r4" x="20" y="40" width="8" height="8" rx="1" /><rect class="r0" x="40" y="0" width="8" height="8" rx="1" /><rect class="r0" x="50" y="0" width="8" height="8" rx="1" /><rect class="r0" x="60" y="0" width="8" height="8" rx="1" /><rect class="r1" x="60" y="10" width="8" height="8" rx="1" /><rect class="r2" x="40" y="20" width="8" height="8" rx="1" /><rect class="r2" x="50" y="20" width="8" height="8" rx="1" /><rect class="r2" x="60" y="20" width="8" height="8" rx="1" /><rect class="r3" x="40" y="30" width="8" height="8" rx="1" /><rect class="r4" x="40" y="40" width="8" height="8" rx="1" /><rect class="r4" x="50" y="40" width="8" height="8" rx="1" /><rect class="r4" x="60" y="40" width="8" height="8" rx="1" /></g></svg>
+            <h2>Coexistence at rest</h2>
+            <p>
                 <strong>Safety extends to idle state.</strong> Deploying a robot in a home requires solving for how it
                 exists when it is not working — not only how it performs. Pippin is designed for predictable dormancy,
                 clear active signaling, and a passive presence that does not impose on the environments where people
                 live and sleep.
               </p>
-            </div>
           </li>
 
-          <li class="card" id="approach" style="--c: var(--led-yellow)">
-            <div class="card-meta" aria-hidden="true">
-              <span class="led-2x2"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></span>
-              <span>03</span>
-            </div>
-            <div>
-              <h2>Built for mobility</h2>
-              <p>
+          <li class="principle" id="approach" style="--c: var(--led-yellow)">
+            <svg class="px-num" viewBox="0 0 68 48" width="68" height="48" aria-hidden="true" focusable="false"><rect class="grid" x="0" width="28" height="48" fill="url(#px-grid)" /><rect class="grid" x="40" width="28" height="48" fill="url(#px-grid)" /><g class="on"><rect class="r0" x="0" y="0" width="8" height="8" rx="1" /><rect class="r0" x="10" y="0" width="8" height="8" rx="1" /><rect class="r0" x="20" y="0" width="8" height="8" rx="1" /><rect class="r1" x="0" y="10" width="8" height="8" rx="1" /><rect class="r1" x="20" y="10" width="8" height="8" rx="1" /><rect class="r2" x="0" y="20" width="8" height="8" rx="1" /><rect class="r2" x="20" y="20" width="8" height="8" rx="1" /><rect class="r3" x="0" y="30" width="8" height="8" rx="1" /><rect class="r3" x="20" y="30" width="8" height="8" rx="1" /><rect class="r4" x="0" y="40" width="8" height="8" rx="1" /><rect class="r4" x="10" y="40" width="8" height="8" rx="1" /><rect class="r4" x="20" y="40" width="8" height="8" rx="1" /><rect class="r0" x="40" y="0" width="8" height="8" rx="1" /><rect class="r0" x="50" y="0" width="8" height="8" rx="1" /><rect class="r0" x="60" y="0" width="8" height="8" rx="1" /><rect class="r1" x="60" y="10" width="8" height="8" rx="1" /><rect class="r2" x="40" y="20" width="8" height="8" rx="1" /><rect class="r2" x="50" y="20" width="8" height="8" rx="1" /><rect class="r2" x="60" y="20" width="8" height="8" rx="1" /><rect class="r3" x="60" y="30" width="8" height="8" rx="1" /><rect class="r4" x="40" y="40" width="8" height="8" rx="1" /><rect class="r4" x="50" y="40" width="8" height="8" rx="1" /><rect class="r4" x="60" y="40" width="8" height="8" rx="1" /></g></svg>
+            <h2>Built for mobility</h2>
+            <p>
                 <strong>Engineered to relocate.</strong> A platform confined to a single address is a platform confined
                 to a single mode of life. Pippin is being developed for portability: compact enough to store, practical
                 enough to transport, and operational upon deployment in any new environment.
               </p>
-            </div>
           </li>
 
-          <li class="card" style="--c: var(--led-orange)">
-            <div class="card-meta" aria-hidden="true">
-              <span class="led-2x2"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i></span>
-              <span>04</span>
-            </div>
-            <div>
-              <h2>Capability on demand</h2>
-              <p>
+          <li class="principle" style="--c: var(--led-orange)">
+            <svg class="px-num" viewBox="0 0 68 48" width="68" height="48" aria-hidden="true" focusable="false"><rect class="grid" x="0" width="28" height="48" fill="url(#px-grid)" /><rect class="grid" x="40" width="28" height="48" fill="url(#px-grid)" /><g class="on"><rect class="r0" x="0" y="0" width="8" height="8" rx="1" /><rect class="r0" x="10" y="0" width="8" height="8" rx="1" /><rect class="r0" x="20" y="0" width="8" height="8" rx="1" /><rect class="r1" x="0" y="10" width="8" height="8" rx="1" /><rect class="r1" x="20" y="10" width="8" height="8" rx="1" /><rect class="r2" x="0" y="20" width="8" height="8" rx="1" /><rect class="r2" x="20" y="20" width="8" height="8" rx="1" /><rect class="r3" x="0" y="30" width="8" height="8" rx="1" /><rect class="r3" x="20" y="30" width="8" height="8" rx="1" /><rect class="r4" x="0" y="40" width="8" height="8" rx="1" /><rect class="r4" x="10" y="40" width="8" height="8" rx="1" /><rect class="r4" x="20" y="40" width="8" height="8" rx="1" /><rect class="r0" x="40" y="0" width="8" height="8" rx="1" /><rect class="r0" x="60" y="0" width="8" height="8" rx="1" /><rect class="r1" x="40" y="10" width="8" height="8" rx="1" /><rect class="r1" x="60" y="10" width="8" height="8" rx="1" /><rect class="r2" x="40" y="20" width="8" height="8" rx="1" /><rect class="r2" x="50" y="20" width="8" height="8" rx="1" /><rect class="r2" x="60" y="20" width="8" height="8" rx="1" /><rect class="r3" x="60" y="30" width="8" height="8" rx="1" /><rect class="r4" x="60" y="40" width="8" height="8" rx="1" /></g></svg>
+            <h2>Capability on demand</h2>
+            <p>
                 <strong>Form follows the mission.</strong> Different tasks impose different physical requirements —
                 reach, ground clearance, assistance, proximity. Pippin is designed to adapt its deployed configuration
                 to the work at hand. Capable when activated. Unobtrusive when not.
               </p>
-            </div>
           </li>
         </ol>
       </div>
@@ -694,8 +669,8 @@
     (function () {
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Card LEDs switch on as each card scrolls into view.
-      var cards = document.querySelectorAll('.card');
+      // Principle numerals switch on as each row scrolls into view.
+      var cards = document.querySelectorAll('.principle');
       if (!reduce && 'IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
