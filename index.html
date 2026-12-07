@@ -4,526 +4,115 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pippin Robotics - AI & Robotics Company</title>
+  <title>Pippin Robotics</title>
   <meta name="description"
-    content="Pippin Robotics is developing a general-purpose robot engineered for domestic environments. Coming soon.">
-  <meta name="keywords" content="robotics, humanoid robots, AI, artificial intelligence, robots, automation, Pippin Robotics">
-  <meta name="robots" content="index, follow">
+    content="Pippin Robotics is building Pippin, a general-purpose robot for the home. Coming soon.">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="canonical" href="https://pippinrobotics.com/">
 
-  <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pippin Robotics - AI & Robotics Company">
-  <meta property="og:description"
-    content="Developing a general-purpose robot engineered for integration into the homes and lives people already have.">
+  <meta property="og:url" content="https://pippinrobotics.com/">
   <meta property="og:site_name" content="Pippin Robotics">
-
-  <!-- Twitter -->
+  <meta property="og:title" content="Pippin Robotics">
+  <meta property="og:description" content="Pippin Robotics is building Pippin, a general-purpose robot for the home.">
+  <meta property="og:image" content="https://pippinrobotics.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pippin Robotics - AI & Robotics Company">
-  <meta name="twitter:description"
-    content="Developing a general-purpose robot engineered for integration into the homes and lives people already have.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <meta name="twitter:title" content="Pippin Robotics">
+  <meta name="twitter:description" content="Pippin Robotics is building Pippin, a general-purpose robot for the home.">
+  <meta name="twitter:image" content="https://pippinrobotics.com/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=7">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=7">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css?v=7">
 
-  <style>
-    @font-face {
-      font-family: 'Hubot Sans';
-      src: url('fonts/HubotSans-VariableFont_wdth,wght.ttf') format('truetype');
-      font-weight: 200 900;
-      font-stretch: 75% 125%;
-      font-display: swap;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --text: #111111;
-      --text-muted: #555555;
-      --text-subtle: #888888;
-      --bg: #fafafa;
-      --border: #e5e5e5;
-      --max-width: 680px;
-      --page-padding: 24px;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      font-size: 1.05rem;
-      font-weight: 400;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: var(--border);
-      transition: text-decoration-color 0.15s ease;
-    }
-
-    a:hover {
-      text-decoration-color: var(--text);
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(250, 250, 250, 0.55);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .rainbow-strip-wrap {
-      max-width: calc(var(--max-width) + var(--page-padding) * 2);
-      margin: 0 auto;
-      padding: 0 var(--page-padding) 12px;
-    }
-
-    .rainbow-strip {
-      padding: 0.75px;
-      border-radius: 999px;
-      background: linear-gradient(
-        90deg,
-        #4a8fe8 0%,
-        #5a6fe8 3.5%,
-        #6a5ce8 7%,
-        #7a4de8 10.5%,
-        #9a38c8 14%,
-        #b848a8 17.5%,
-        #d04088 21%,
-        #d84848 24.5%,
-        #e06820 28%,
-        #e09018 31.5%,
-        #c8a818 35%,
-        #58a848 38.5%,
-        #2898b8 42%,
-        #4a8fe8 45.5%,
-        #4a8fe8 50%,
-        #5a6fe8 53.5%,
-        #6a5ce8 57%,
-        #7a4de8 60.5%,
-        #9a38c8 64%,
-        #b848a8 67.5%,
-        #d04088 71%,
-        #d84848 74.5%,
-        #e06820 78%,
-        #e09018 81.5%,
-        #c8a818 85%,
-        #58a848 88.5%,
-        #2898b8 92%,
-        #4a8fe8 95.5%,
-        #4a8fe8 100%
-      );
-      background-size: 200% 100%;
-      animation: gradient-flow 5s linear infinite;
-      box-shadow: 0 2px 8px rgba(96, 165, 250, 0.22);
-    }
-
-    .rainbow-strip__inner {
-      height: 3px;
-      border-radius: 999px;
-      background: linear-gradient(
-        90deg,
-        #60a5fa 0%,
-        #7088fa 3.5%,
-        #8878fc 7%,
-        #a078fc 10.5%,
-        #c868f8 14%,
-        #e070f8 17.5%,
-        #f078b8 21%,
-        #f86868 24.5%,
-        #fb923c 28%,
-        #fbbf24 31.5%,
-        #f5d038 35%,
-        #a3e635 38.5%,
-        #4ade80 42%,
-        #38d9f8 45.5%,
-        #60a5fa 50%,
-        #7088fa 53.5%,
-        #8878fc 57%,
-        #a078fc 60.5%,
-        #c868f8 64%,
-        #e070f8 67.5%,
-        #f078b8 71%,
-        #f86868 74.5%,
-        #fb923c 78%,
-        #fbbf24 81.5%,
-        #f5d038 85%,
-        #a3e635 88.5%,
-        #4ade80 92%,
-        #38d9f8 95.5%,
-        #60a5fa 100%
-      );
-      background-size: 200% 100%;
-      animation: gradient-flow 5s linear infinite;
-    }
-
-    @keyframes gradient-flow {
-      from {
-        background-position: 100% 50%;
-      }
-
-      to {
-        background-position: 0% 50%;
-      }
-    }
-
-    .header-inner {
-      max-width: calc(var(--max-width) + var(--page-padding) * 2);
-      margin: 0 auto;
-      padding: 18px var(--page-padding);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .site-logo {
-      font-family: 'Hubot Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 1.05rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    nav a {
-      font-size: 0.9rem;
-      font-weight: 400;
-      text-decoration: none;
-      color: var(--text-muted);
-    }
-
-    nav a:hover {
-      color: var(--text);
-    }
-
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      width: 40px;
-      height: 40px;
-      padding: 8px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .menu-toggle__bar {
-      display: block;
-      width: 100%;
-      height: 2px;
-      background: var(--text);
-      border-radius: 1px;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-
-    .menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(2) {
-      opacity: 0;
-    }
-
-    .menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    /* Main layout */
-    .page-wrap {
-      max-width: calc(var(--max-width) + var(--page-padding) * 2);
-      margin: 0 auto;
-      padding-left: var(--page-padding);
-      padding-right: var(--page-padding);
-    }
-
-    main {
-      padding-top: 64px;
-      padding-bottom: 120px;
-    }
-
-    /* Essay */
-    .essay h1 {
-      font-family: 'Hubot Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 28px;
-    }
-
-    .essay h2 {
-      font-family: 'Hubot Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 1.35rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-      margin-top: 2.75rem;
-      margin-bottom: 16px;
-    }
-
-    .essay p {
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    .essay p strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .essay p:last-child {
-      margin-bottom: 0;
-    }
-
-    .coming-soon {
-      position: relative;
-      display: block;
-      padding-top: 56px;
-      padding-bottom: 96px;
-      font-family: 'Hubot Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text);
-      text-align: center;
-    }
-
-    .coming-soon::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: var(--page-padding);
-      right: var(--page-padding);
-      border-top: 1px solid var(--border);
-    }
-
-    /* Footer */
-    footer {
-      padding: 32px 0;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 24px;
-      font-family: 'Hubot Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 0.85rem;
-      color: var(--text-subtle);
-    }
-
-    .footer-brand {
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 20px;
-    }
-
-    .footer-links a {
-      color: var(--text-subtle);
-      text-decoration: none;
-    }
-
-    .footer-links a:hover {
-      color: var(--text);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .rainbow-strip,
-      .rainbow-strip__inner {
-        animation: none;
-      }
-    }
-
-    /* Responsive */
-    @media (max-width: 600px) {
-      main {
-        padding-top: 48px;
-        padding-bottom: 80px;
-      }
-
-      .header-inner {
-        position: relative;
-      }
-
-      .menu-toggle {
-        display: flex;
-      }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: calc(100% + 4px);
-        right: var(--page-padding);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        min-width: 168px;
-        padding: 6px 0;
-        background: rgba(250, 250, 250, 0.98);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-      }
-
-      nav.is-open {
-        display: flex;
-      }
-
-      nav a {
-        padding: 12px 20px;
-      }
-
-      nav a:hover {
-        background: rgba(0, 0, 0, 0.03);
-      }
-    }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Pippin Robotics",
+    "url": "https://pippinrobotics.com/",
+    "logo": "https://pippinrobotics.com/assets/apple-touch-icon.png",
+    "description": "Pippin Robotics is building Pippin, a general-purpose robot for the home."
+  }
+  </script>
 </head>
 
 <body>
-  <header>
-    <div class="header-inner">
-      <a class="site-logo" href="/">Pippin Robotics</a>
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
-        aria-controls="site-nav">
-        <span class="menu-toggle__bar"></span>
-        <span class="menu-toggle__bar"></span>
-        <span class="menu-toggle__bar"></span>
-      </button>
-      <nav id="site-nav">
-        <a href="#mission">Mission</a>
-        <a href="#approach">Approach</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/" aria-label="Pippin Robotics home">
+        <img src="assets/brand/pippin-wordmark.svg?v=7" alt="Pippin Robotics" width="221" height="15">
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#principles">Principles</a>
       </nav>
-    </div>
-    <div class="rainbow-strip-wrap" aria-hidden="true">
-      <div class="rainbow-strip">
-        <div class="rainbow-strip__inner"></div>
-      </div>
     </div>
   </header>
 
-  <main class="page-wrap">
-    <article class="essay">
-      <h1>The next generation of home robotics.</h1>
+  <main>
+    <section class="container hero">
+      <h1>Robots that belong at home.</h1>
+      <p class="lede">Pippin Robotics is building Pippin, a general-purpose robot that is capable when you need
+        it and quietly out of the way when you don&rsquo;t.</p>
+    </section>
 
-      <p>
-        Pippin Robotics is developing a general-purpose robot for the home. Conventional humanoid platforms
-        require dedicated floor space, fixed placement, and continuous presence in lived-in environments. We are
-        building Pippin to a different standard: full capability on demand, and seamless integration into the
-        spaces people already inhabit.
-      </p>
 
-      <h2 id="mission">Fits the home</h2>
+    <section class="container section" id="principles">
+      <div class="section-head">
+        <p class="eyebrow">Principles</p>
+        <h2>Designed around the home, not the other way around.</h2>
+      </div>
 
-      <p>
-        <strong>Designed to occupy, not dominate.</strong> A robot deployed in a residence cannot permanently
-        claim living space. Pippin is engineered for minimal footprint at rest, compact storage, and rapid
-        transition to operational readiness. No dedicated room. No permanent installation.
-      </p>
+      <ol class="principles">
+        <li>
+          <span class="num">01</span>
+          <h3>Fits the home</h3>
+          <p>A small footprint at rest and compact storage. No dedicated room, no permanent installation.</p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <h3>Coexistence at rest</h3>
+          <p>Predictable dormancy and clear signals when active, so it never imposes on the places people live
+            and sleep.</p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <h3>Built for mobility</h3>
+          <p>Compact enough to store, practical enough to move, and ready to work in any new home.</p>
+        </li>
+        <li>
+          <span class="num">04</span>
+          <h3>Capability on demand</h3>
+          <p>Pippin adapts its configuration to the task at hand. Capable when activated, unobtrusive when not.</p>
+        </li>
+      </ol>
+    </section>
 
-      <h2>Coexistence at rest</h2>
 
-      <p>
-        <strong>Safety extends to idle state.</strong> Deploying a robot in a home requires solving for how it
-        exists when it is not working — not only how it performs. Pippin is designed for predictable dormancy,
-        clear active signaling, and a passive presence that does not impose on the environments where people
-        live and sleep.
-      </p>
-
-      <h2 id="approach">Built for mobility</h2>
-
-      <p>
-        <strong>Engineered to relocate.</strong> A platform confined to a single address is a platform confined
-        to a single mode of life. Pippin is being developed for portability: compact enough to store, practical
-        enough to transport, and operational upon deployment in any new environment.
-      </p>
-
-      <h2>Capability on demand</h2>
-
-      <p>
-        <strong>Form follows the mission.</strong> Different tasks impose different physical requirements —
-        reach, ground clearance, assistance, proximity. Pippin is designed to adapt its deployed configuration
-        to the work at hand. Capable when activated. Unobtrusive when not.
-      </p>
-    </article>
+    <section class="container closing">
+      <p>Coming soon.</p>
+    </section>
   </main>
 
-  <p class="coming-soon page-wrap">Coming soon</p>
-
-  <footer>
-    <div class="footer-inner page-wrap">
-      <span class="footer-brand">Pippin Robotics &copy; 2026</span>
-      <div class="footer-links">
-        <span>All rights reserved</span>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/brand/pippin-wordmark.svg?v=7" alt="Pippin Robotics" width="177" height="12">
+      <div class="footer-meta">
+        <span>&copy; <span data-year>2026</span> Pippin Robotics</span>
+        <span>Pippin&trade; and the Pippin logo are trademarks.</span>
       </div>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      const toggle = document.querySelector('.menu-toggle');
-      const nav = document.getElementById('site-nav');
-      if (!toggle || !nav) return;
-
-      function setOpen(open) {
-        nav.classList.toggle('is-open', open);
-        toggle.setAttribute('aria-expanded', open);
-        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      }
-
-      toggle.addEventListener('click', function () {
-        setOpen(!nav.classList.contains('is-open'));
-      });
-
-      nav.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          setOpen(false);
-        });
-      });
-
-      document.addEventListener('click', function (event) {
-        if (!nav.classList.contains('is-open')) return;
-        if (!nav.contains(event.target) && !toggle.contains(event.target)) {
-          setOpen(false);
-        }
-      });
-    })();
-  </script>
+  <script src="assets/site.js?v=7" defer></script>
 </body>
 
 </html>
