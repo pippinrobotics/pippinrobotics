@@ -53,20 +53,21 @@
     }
 
     :root {
-      color-scheme: dark;
+      color-scheme: light;
 
       /* Surfaces and text: strictly black and white */
-      --bg: #000000;
-      --text: #ffffff;
-      --muted: #a3a3a3;
-      --panel: #0f0f0f;
-      --border: #262626;
+      --bg: #ffffff;
+      --text: #000000;
+      --muted: #5c5c5c;
+      --panel: #f5f5f5;
+      --border: #e5e5e5;
 
-      /* LED accents: only ever used on small pixel details, never on text */
-      --led-blue: #3e7bfa;
-      --led-green: #2bd67b;
-      --led-yellow: #ffd23f;
-      --led-orange: #ff5f2e;
+      /* LED accents: only ever used on small pixel details, never on text.
+         Deep enough to hold up on white. */
+      --led-blue: #2f6bff;
+      --led-green: #12b76a;
+      --led-yellow: #f5b400;
+      --led-orange: #ff5a1f;
 
       /* Spacing, built on the logo's 4px gap */
       --s-1: 4px;
@@ -368,9 +369,7 @@
       color: var(--c);
     }
 
-    .px-num .grid {
-      opacity: 0.6;
-    }
+
 
     .px-num .on rect {
       fill: currentColor;
@@ -553,7 +552,7 @@
         d="M3 0H37A3 3 0 0 1 40 3V37A3 3 0 0 1 37 40H3A3 3 0 0 1 0 37V3A3 3 0 0 1 3 0ZM47 0H81A3 3 0 0 1 84 3V37A3 3 0 0 1 81 40H47A3 3 0 0 1 44 37V3A3 3 0 0 1 47 0ZM91 0H125A3 3 0 0 1 128 3V37A3 3 0 0 1 125 40H91A3 3 0 0 1 88 37V3A3 3 0 0 1 91 0ZM135 0H160A12 12 0 0 1 172 12V37A3 3 0 0 1 169 40H135A3 3 0 0 1 132 37V3A3 3 0 0 1 135 0ZM3 44H37A3 3 0 0 1 40 47V81A3 3 0 0 1 37 84H3A3 3 0 0 1 0 81V47A3 3 0 0 1 3 44ZM135 44H169A3 3 0 0 1 172 47V81A3 3 0 0 1 169 84H135A3 3 0 0 1 132 81V47A3 3 0 0 1 135 44ZM3 88H37A3 3 0 0 1 40 91V125A3 3 0 0 1 37 128H3A3 3 0 0 1 0 125V91A3 3 0 0 1 3 88ZM47 88H81A3 3 0 0 1 84 91V125A3 3 0 0 1 81 128H47A3 3 0 0 1 44 125V91A3 3 0 0 1 47 88ZM91 88H125A3 3 0 0 1 128 91V125A3 3 0 0 1 125 128H91A3 3 0 0 1 88 125V91A3 3 0 0 1 91 88ZM135 88H169A3 3 0 0 1 172 91V116A12 12 0 0 1 160 128H135A3 3 0 0 1 132 125V91A3 3 0 0 1 135 88ZM3 132H37A3 3 0 0 1 40 135V169A3 3 0 0 1 37 172H3A3 3 0 0 1 0 169V135A3 3 0 0 1 3 132ZM3 176H37A3 3 0 0 1 40 179V213A3 3 0 0 1 37 216H3A3 3 0 0 1 0 213V179A3 3 0 0 1 3 176Z" />
     </symbol>
     <pattern id="px-grid" width="10" height="10" patternUnits="userSpaceOnUse">
-      <rect width="8" height="8" rx="1" fill="#262626" />
+      <rect width="8" height="8" rx="1" style="fill: var(--panel)" />
     </pattern>
   </svg>
 
