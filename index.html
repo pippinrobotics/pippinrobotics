@@ -16,512 +16,684 @@
   <meta property="og:description"
     content="Developing a general-purpose robot engineered for integration into the homes and lives people already have.">
   <meta property="og:site_name" content="Pippin Robotics">
+  <meta property="og:image" content="https://pippinrobotics.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Pippin Robotics pixel P mark beside the headline: The next generation of home robotics.">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pippin Robotics - AI & Robotics Company">
   <meta name="twitter:description"
     content="Developing a general-purpose robot engineered for integration into the homes and lives people already have.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <meta name="twitter:image" content="https://pippinrobotics.com/og-image.png">
+  <meta name="twitter:image:alt" content="The Pippin Robotics pixel P mark beside the headline: The next generation of home robotics.">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <script>document.documentElement.classList.add('js');</script>
 
   <style>
-    @font-face {
-      font-family: 'Hubot Sans';
-      src: url('fonts/HubotSans-VariableFont_wdth,wght.ttf') format('truetype');
-      font-weight: 200 900;
-      font-stretch: 75% 125%;
-      font-display: swap;
+    :root {
+      color-scheme: dark;
+
+      /* Surfaces and text: strictly black and white */
+      --bg: #000000;
+      --text: #ffffff;
+      --muted: #a3a3a3;
+      --panel: #0f0f0f;
+      --border: #262626;
+
+      /* LED accents: only ever used on small pixel details, never on text */
+      --led-blue: #3e7bfa;
+      --led-green: #2bd67b;
+      --led-yellow: #ffd23f;
+      --led-orange: #ff5f2e;
+
+      /* Spacing, built on the logo's 4px gap */
+      --s-1: 4px;
+      --s-2: 8px;
+      --s-3: 12px;
+      --s-4: 16px;
+      --s-5: 24px;
+      --s-6: 32px;
+      --s-7: 48px;
+      --s-8: 64px;
+      --s-9: 96px;
+
+      --r-sm: 3px;
+      --r-lg: 12px;
+
+      --font-display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+      --max: 1120px;
+      --gutter: var(--s-5);
+      --header-h: 56px;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --text: #111111;
-      --text-muted: #555555;
-      --text-subtle: #888888;
-      --bg: #fafafa;
-      --border: #e5e5e5;
-      --max-width: 680px;
-      --page-padding: 24px;
     }
 
     html {
-      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
     }
 
     body {
-      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
       line-height: 1.65;
-      font-size: 1.05rem;
-      font-weight: 400;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     a {
       color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: var(--border);
-      transition: text-decoration-color 0.15s ease;
+      text-decoration: none;
     }
 
-    a:hover {
-      text-decoration-color: var(--text);
+    :focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+      border-radius: var(--r-sm);
+    }
+
+    ::selection {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: calc(var(--max) + var(--gutter) * 2);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .mark {
+      display: block;
+      flex: none;
+      fill: currentColor;
     }
 
     /* Header */
-    header {
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(250, 250, 250, 0.55);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
     }
 
-    .rainbow-strip-wrap {
-      max-width: calc(var(--max-width) + var(--page-padding) * 2);
-      margin: 0 auto;
-      padding: 0 var(--page-padding) 12px;
-    }
-
-    .rainbow-strip {
-      padding: 0.75px;
-      border-radius: 999px;
-      background: linear-gradient(
-        90deg,
-        #4a8fe8 0%,
-        #5a6fe8 3.5%,
-        #6a5ce8 7%,
-        #7a4de8 10.5%,
-        #9a38c8 14%,
-        #b848a8 17.5%,
-        #d04088 21%,
-        #d84848 24.5%,
-        #e06820 28%,
-        #e09018 31.5%,
-        #c8a818 35%,
-        #58a848 38.5%,
-        #2898b8 42%,
-        #4a8fe8 45.5%,
-        #4a8fe8 50%,
-        #5a6fe8 53.5%,
-        #6a5ce8 57%,
-        #7a4de8 60.5%,
-        #9a38c8 64%,
-        #b848a8 67.5%,
-        #d04088 71%,
-        #d84848 74.5%,
-        #e06820 78%,
-        #e09018 81.5%,
-        #c8a818 85%,
-        #58a848 88.5%,
-        #2898b8 92%,
-        #4a8fe8 95.5%,
-        #4a8fe8 100%
-      );
-      background-size: 200% 100%;
-      animation: gradient-flow 5s linear infinite;
-      box-shadow: 0 2px 8px rgba(96, 165, 250, 0.22);
-    }
-
-    .rainbow-strip__inner {
-      height: 3px;
-      border-radius: 999px;
-      background: linear-gradient(
-        90deg,
-        #60a5fa 0%,
-        #7088fa 3.5%,
-        #8878fc 7%,
-        #a078fc 10.5%,
-        #c868f8 14%,
-        #e070f8 17.5%,
-        #f078b8 21%,
-        #f86868 24.5%,
-        #fb923c 28%,
-        #fbbf24 31.5%,
-        #f5d038 35%,
-        #a3e635 38.5%,
-        #4ade80 42%,
-        #38d9f8 45.5%,
-        #60a5fa 50%,
-        #7088fa 53.5%,
-        #8878fc 57%,
-        #a078fc 60.5%,
-        #c868f8 64%,
-        #e070f8 67.5%,
-        #f078b8 71%,
-        #f86868 74.5%,
-        #fb923c 78%,
-        #fbbf24 81.5%,
-        #f5d038 85%,
-        #a3e635 88.5%,
-        #4ade80 92%,
-        #38d9f8 95.5%,
-        #60a5fa 100%
-      );
-      background-size: 200% 100%;
-      animation: gradient-flow 5s linear infinite;
-    }
-
-    @keyframes gradient-flow {
-      from {
-        background-position: 100% 50%;
-      }
-
-      to {
-        background-position: 0% 50%;
-      }
-    }
-
-    .header-inner {
-      max-width: calc(var(--max-width) + var(--page-padding) * 2);
-      margin: 0 auto;
-      padding: 18px var(--page-padding);
+    .site-header .wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: var(--s-4);
+      min-height: var(--header-h);
     }
 
-    .site-logo {
-      font-family: 'Hubot Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 1.05rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--text);
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-3);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       white-space: nowrap;
     }
 
-    nav {
+    .brand .mark {
+      height: 24px;
+      width: auto;
+    }
+
+    .site-nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: var(--s-5);
     }
 
-    nav a {
-      font-size: 0.9rem;
-      font-weight: 400;
-      text-decoration: none;
-      color: var(--text-muted);
-    }
-
-    nav a:hover {
-      color: var(--text);
-    }
-
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      width: 40px;
-      height: 40px;
-      padding: 8px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .menu-toggle__bar {
+    .site-nav a {
       display: block;
-      width: 100%;
-      height: 2px;
-      background: var(--text);
-      border-radius: 1px;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      padding-block: var(--s-2);
+      font-size: 0.875rem;
+      color: var(--muted);
+      transition: color 0.15s ease;
     }
 
-    .menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-
-    .menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(2) {
-      opacity: 0;
-    }
-
-    .menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    /* Main layout */
-    .page-wrap {
-      max-width: calc(var(--max-width) + var(--page-padding) * 2);
-      margin: 0 auto;
-      padding-left: var(--page-padding);
-      padding-right: var(--page-padding);
-    }
-
-    main {
-      padding-top: 64px;
-      padding-bottom: 120px;
-    }
-
-    /* Essay */
-    .essay h1 {
-      font-family: 'Hubot Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 28px;
-    }
-
-    .essay h2 {
-      font-family: 'Hubot Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 1.35rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-      margin-top: 2.75rem;
-      margin-bottom: 16px;
-    }
-
-    .essay p {
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    .essay p strong {
+    .site-nav a:hover {
       color: var(--text);
-      font-weight: 500;
     }
 
-    .essay p:last-child {
-      margin-bottom: 0;
+    /* Hero */
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--s-8);
+      padding-block: var(--s-9);
     }
 
-    .coming-soon {
-      position: relative;
+    .hero h1 {
+      max-width: 13ch;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 1.5rem + 4.5vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .lede {
+      max-width: 58ch;
+      margin-top: var(--s-5);
+      font-size: 1.125rem;
+      color: var(--muted);
+    }
+
+    /* The hero mark, drawn as a 4 x 5 LED panel: lit blocks form the P */
+    .led-panel {
       display: block;
-      padding-top: 56px;
-      padding-bottom: 96px;
-      font-family: 'Hubot Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      width: clamp(200px, 22vw, 256px);
+      height: auto;
       color: var(--text);
-      text-align: center;
     }
 
-    .coming-soon::before {
+    .led-panel .off {
+      fill: var(--panel);
+      stroke: var(--border);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .led-panel .on {
+      fill: currentColor;
+      transition: fill 0.09s linear;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .js .led-panel .on {
+        animation: power-on 0.6s step-end both;
+        animation-delay: calc(0.15s + var(--i) * 0.065s);
+      }
+    }
+
+    @keyframes power-on {
+      0% {
+        opacity: 0;
+      }
+
+      30% {
+        opacity: 1;
+      }
+
+      45% {
+        opacity: 0.2;
+      }
+
+      60%,
+      100% {
+        opacity: 1;
+      }
+    }
+
+    /* Pixel divider: four lit LEDs, then a row of unlit ones */
+    .pixel-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--s-1);
+      height: 8px;
+      margin-bottom: var(--s-7);
+    }
+
+    .pixel-rule span {
+      width: 8px;
+      height: 8px;
+      flex: none;
+    }
+
+    .pixel-rule::after {
       content: '';
-      position: absolute;
-      top: 0;
-      left: var(--page-padding);
-      right: var(--page-padding);
-      border-top: 1px solid var(--border);
+      flex: 1;
+      height: 8px;
+      /* Hard stops only: this draws square dots, not a visible gradient */
+      background-image: linear-gradient(90deg, var(--border) 8px, transparent 8px);
+      background-size: 12px 8px;
+    }
+
+    .bg-blue {
+      background: var(--led-blue);
+    }
+
+    .bg-green {
+      background: var(--led-green);
+    }
+
+    .bg-yellow {
+      background: var(--led-yellow);
+    }
+
+    .bg-orange {
+      background: var(--led-orange);
+    }
+
+    /* Cards */
+    .principles .wrap {
+      padding-bottom: var(--s-9);
+    }
+
+    .cards {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-4);
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-5);
+      padding: var(--s-6);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      scroll-margin-top: calc(var(--header-h) + var(--s-5));
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--s-3);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* 2 x 2 LED marker: card N lights N cells in its own colour */
+    .led-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 6px);
+      grid-auto-rows: 6px;
+      gap: 2px;
+    }
+
+    .led-2x2 i {
+      border-radius: 1px;
+      background: var(--border);
+    }
+
+    .led-2x2 i.lit {
+      background: var(--c);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .js .card:not(.is-on) .led-2x2 i.lit {
+        background: var(--border);
+      }
+
+      .led-2x2 i:nth-child(2) {
+        transition: background-color 0s 0.12s;
+      }
+
+      .led-2x2 i:nth-child(3) {
+        transition: background-color 0s 0.24s;
+      }
+
+      .led-2x2 i:nth-child(4) {
+        transition: background-color 0s 0.36s;
+      }
+    }
+
+    .card h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin-top: var(--s-3);
+      color: var(--muted);
+    }
+
+    .card strong {
+      font-weight: 500;
+      color: var(--text);
     }
 
     /* Footer */
-    footer {
-      padding: 32px 0;
+    .site-footer {
+      border-top: 1px solid var(--border);
     }
 
-    .footer-inner {
+    .site-footer .wrap {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px 24px;
-      font-family: 'Hubot Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 0.85rem;
-      color: var(--text-subtle);
+      gap: var(--s-4) var(--s-6);
+      padding-block: var(--s-6);
+      font-size: 0.8125rem;
+      color: var(--muted);
     }
 
-    .footer-brand {
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-2);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
     }
 
-    .footer-links {
+    .status-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 1px;
+      background: var(--led-yellow);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .status-led {
+        animation: standby 2.4s step-end infinite;
+      }
+    }
+
+    @keyframes standby {
+      0% {
+        opacity: 1;
+      }
+
+      75% {
+        opacity: 0.2;
+      }
+    }
+
+    .legal {
       display: flex;
-      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s-2) var(--s-3);
     }
 
-    .footer-links a {
-      color: var(--text-subtle);
-      text-decoration: none;
-    }
-
-    .footer-links a:hover {
+    .legal .mark {
+      height: 16px;
+      width: auto;
       color: var(--text);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .rainbow-strip,
-      .rainbow-strip__inner {
-        animation: none;
+    /* Responsive */
+    @media (max-width: 899px) {
+      .hero .wrap {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s-6);
+        padding-block: var(--s-8);
+      }
+
+      .led-panel {
+        order: -1;
+        width: 96px;
       }
     }
 
-    /* Responsive */
-    @media (max-width: 600px) {
-      main {
-        padding-top: 48px;
-        padding-bottom: 80px;
+    @media (max-width: 719px) {
+      .cards {
+        grid-template-columns: minmax(0, 1fr);
       }
 
-      .header-inner {
-        position: relative;
+      .card {
+        padding: var(--s-5);
       }
 
-      .menu-toggle {
-        display: flex;
+      .principles .wrap {
+        padding-bottom: var(--s-8);
+      }
+    }
+
+    @media (max-width: 479px) {
+      :root {
+        --gutter: var(--s-4);
       }
 
-      nav {
-        display: none;
-        position: absolute;
-        top: calc(100% + 4px);
-        right: var(--page-padding);
+      .brand {
+        gap: var(--s-2);
+      }
+
+      .site-nav {
+        gap: var(--s-4);
+      }
+
+      .lede {
+        font-size: 1.0625rem;
+      }
+
+      .site-footer .wrap {
         flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        min-width: 168px;
-        padding: 6px 0;
-        background: rgba(250, 250, 250, 0.98);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-      }
-
-      nav.is-open {
-        display: flex;
-      }
-
-      nav a {
-        padding: 12px 20px;
-      }
-
-      nav a:hover {
-        background: rgba(0, 0, 0, 0.03);
+        align-items: flex-start;
       }
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <div class="header-inner">
-      <a class="site-logo" href="/">Pippin Robotics</a>
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
-        aria-controls="site-nav">
-        <span class="menu-toggle__bar"></span>
-        <span class="menu-toggle__bar"></span>
-        <span class="menu-toggle__bar"></span>
-      </button>
-      <nav id="site-nav">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <symbol id="pippin-mark" viewBox="0 0 172 216">
+      <path
+        d="M3 0H37A3 3 0 0 1 40 3V37A3 3 0 0 1 37 40H3A3 3 0 0 1 0 37V3A3 3 0 0 1 3 0ZM47 0H81A3 3 0 0 1 84 3V37A3 3 0 0 1 81 40H47A3 3 0 0 1 44 37V3A3 3 0 0 1 47 0ZM91 0H125A3 3 0 0 1 128 3V37A3 3 0 0 1 125 40H91A3 3 0 0 1 88 37V3A3 3 0 0 1 91 0ZM135 0H160A12 12 0 0 1 172 12V37A3 3 0 0 1 169 40H135A3 3 0 0 1 132 37V3A3 3 0 0 1 135 0ZM3 44H37A3 3 0 0 1 40 47V81A3 3 0 0 1 37 84H3A3 3 0 0 1 0 81V47A3 3 0 0 1 3 44ZM135 44H169A3 3 0 0 1 172 47V81A3 3 0 0 1 169 84H135A3 3 0 0 1 132 81V47A3 3 0 0 1 135 44ZM3 88H37A3 3 0 0 1 40 91V125A3 3 0 0 1 37 128H3A3 3 0 0 1 0 125V91A3 3 0 0 1 3 88ZM47 88H81A3 3 0 0 1 84 91V125A3 3 0 0 1 81 128H47A3 3 0 0 1 44 125V91A3 3 0 0 1 47 88ZM91 88H125A3 3 0 0 1 128 91V125A3 3 0 0 1 125 128H91A3 3 0 0 1 88 125V91A3 3 0 0 1 91 88ZM135 88H169A3 3 0 0 1 172 91V116A12 12 0 0 1 160 128H135A3 3 0 0 1 132 125V91A3 3 0 0 1 135 88ZM3 132H37A3 3 0 0 1 40 135V169A3 3 0 0 1 37 172H3A3 3 0 0 1 0 169V135A3 3 0 0 1 3 132ZM3 176H37A3 3 0 0 1 40 179V213A3 3 0 0 1 37 216H3A3 3 0 0 1 0 213V179A3 3 0 0 1 3 176Z" />
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Pippin Robotics home">
+        <svg class="mark" viewBox="0 0 172 216" width="19" height="24" aria-hidden="true" focusable="false">
+          <use href="#pippin-mark" />
+        </svg>
+        <span>Pippin Robotics</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
         <a href="#mission">Mission</a>
         <a href="#approach">Approach</a>
       </nav>
     </div>
-    <div class="rainbow-strip-wrap" aria-hidden="true">
-      <div class="rainbow-strip">
-        <div class="rainbow-strip__inner"></div>
-      </div>
-    </div>
   </header>
 
-  <main class="page-wrap">
-    <article class="essay">
-      <h1>The next generation of home robotics.</h1>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>The next generation of home robotics.</h1>
 
-      <p>
-        Pippin Robotics is developing a general-purpose robot for the home. Conventional humanoid platforms
-        require dedicated floor space, fixed placement, and continuous presence in lived-in environments. We are
-        building Pippin to a different standard: full capability on demand, and seamless integration into the
-        spaces people already inhabit.
-      </p>
+          <p class="lede">
+            Pippin Robotics is developing a general-purpose robot for the home. Conventional humanoid platforms
+            require dedicated floor space, fixed placement, and continuous presence in lived-in environments. We are
+            building Pippin to a different standard: full capability on demand, and seamless integration into the
+            spaces people already inhabit.
+          </p>
+        </div>
 
-      <h2 id="mission">Fits the home</h2>
+        <svg class="led-panel" viewBox="0 0 172 216" role="img" aria-label="Pippin Robotics logo">
+          <!-- Unlit cells of the 4 x 5 grid -->
+          <rect class="off" x="44" y="44" width="40" height="40" rx="3" />
+          <rect class="off" x="88" y="44" width="40" height="40" rx="3" />
+          <rect class="off" x="44" y="132" width="40" height="40" rx="3" />
+          <rect class="off" x="88" y="132" width="40" height="40" rx="3" />
+          <rect class="off" x="132" y="132" width="40" height="40" rx="3" />
+          <rect class="off" x="44" y="176" width="40" height="40" rx="3" />
+          <rect class="off" x="88" y="176" width="40" height="40" rx="3" />
+          <rect class="off" x="132" y="176" width="40" height="40" rx="3" />
+          <!-- Lit blocks (the mark); --i traces the P from the foot of the stem around the loop -->
+          <path class="on" style="--i: 4" d="M3 0H37A3 3 0 0 1 40 3V37A3 3 0 0 1 37 40H3A3 3 0 0 1 0 37V3A3 3 0 0 1 3 0Z" />
+          <path class="on" style="--i: 5" d="M47 0H81A3 3 0 0 1 84 3V37A3 3 0 0 1 81 40H47A3 3 0 0 1 44 37V3A3 3 0 0 1 47 0Z" />
+          <path class="on" style="--i: 6" d="M91 0H125A3 3 0 0 1 128 3V37A3 3 0 0 1 125 40H91A3 3 0 0 1 88 37V3A3 3 0 0 1 91 0Z" />
+          <path class="on" style="--i: 7" d="M135 0H160A12 12 0 0 1 172 12V37A3 3 0 0 1 169 40H135A3 3 0 0 1 132 37V3A3 3 0 0 1 135 0Z" />
+          <path class="on" style="--i: 3" d="M3 44H37A3 3 0 0 1 40 47V81A3 3 0 0 1 37 84H3A3 3 0 0 1 0 81V47A3 3 0 0 1 3 44Z" />
+          <path class="on" style="--i: 8" d="M135 44H169A3 3 0 0 1 172 47V81A3 3 0 0 1 169 84H135A3 3 0 0 1 132 81V47A3 3 0 0 1 135 44Z" />
+          <path class="on" style="--i: 2" d="M3 88H37A3 3 0 0 1 40 91V125A3 3 0 0 1 37 128H3A3 3 0 0 1 0 125V91A3 3 0 0 1 3 88Z" />
+          <path class="on" style="--i: 11" d="M47 88H81A3 3 0 0 1 84 91V125A3 3 0 0 1 81 128H47A3 3 0 0 1 44 125V91A3 3 0 0 1 47 88Z" />
+          <path class="on" style="--i: 10" d="M91 88H125A3 3 0 0 1 128 91V125A3 3 0 0 1 125 128H91A3 3 0 0 1 88 125V91A3 3 0 0 1 91 88Z" />
+          <path class="on" style="--i: 9" d="M135 88H169A3 3 0 0 1 172 91V116A12 12 0 0 1 160 128H135A3 3 0 0 1 132 125V91A3 3 0 0 1 135 88Z" />
+          <path class="on" style="--i: 1" d="M3 132H37A3 3 0 0 1 40 135V169A3 3 0 0 1 37 172H3A3 3 0 0 1 0 169V135A3 3 0 0 1 3 132Z" />
+          <path class="on" style="--i: 0" d="M3 176H37A3 3 0 0 1 40 179V213A3 3 0 0 1 37 216H3A3 3 0 0 1 0 213V179A3 3 0 0 1 3 176Z" />
+        </svg>
+      </div>
+    </section>
 
-      <p>
-        <strong>Designed to occupy, not dominate.</strong> A robot deployed in a residence cannot permanently
-        claim living space. Pippin is engineered for minimal footprint at rest, compact storage, and rapid
-        transition to operational readiness. No dedicated room. No permanent installation.
-      </p>
+    <section class="principles">
+      <div class="wrap">
+        <div class="pixel-rule" aria-hidden="true">
+          <span class="bg-blue"></span>
+          <span class="bg-green"></span>
+          <span class="bg-yellow"></span>
+          <span class="bg-orange"></span>
+        </div>
 
-      <h2>Coexistence at rest</h2>
+        <ol class="cards">
+          <li class="card" id="mission" style="--c: var(--led-blue)">
+            <div class="card-meta" aria-hidden="true">
+              <span class="led-2x2"><i class="lit"></i><i></i><i></i><i></i></span>
+              <span>01</span>
+            </div>
+            <div>
+              <h2>Fits the home</h2>
+              <p>
+                <strong>Designed to occupy, not dominate.</strong> A robot deployed in a residence cannot permanently
+                claim living space. Pippin is engineered for minimal footprint at rest, compact storage, and rapid
+                transition to operational readiness. No dedicated room. No permanent installation.
+              </p>
+            </div>
+          </li>
 
-      <p>
-        <strong>Safety extends to idle state.</strong> Deploying a robot in a home requires solving for how it
-        exists when it is not working — not only how it performs. Pippin is designed for predictable dormancy,
-        clear active signaling, and a passive presence that does not impose on the environments where people
-        live and sleep.
-      </p>
+          <li class="card" style="--c: var(--led-green)">
+            <div class="card-meta" aria-hidden="true">
+              <span class="led-2x2"><i class="lit"></i><i class="lit"></i><i></i><i></i></span>
+              <span>02</span>
+            </div>
+            <div>
+              <h2>Coexistence at rest</h2>
+              <p>
+                <strong>Safety extends to idle state.</strong> Deploying a robot in a home requires solving for how it
+                exists when it is not working — not only how it performs. Pippin is designed for predictable dormancy,
+                clear active signaling, and a passive presence that does not impose on the environments where people
+                live and sleep.
+              </p>
+            </div>
+          </li>
 
-      <h2 id="approach">Built for mobility</h2>
+          <li class="card" id="approach" style="--c: var(--led-yellow)">
+            <div class="card-meta" aria-hidden="true">
+              <span class="led-2x2"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></span>
+              <span>03</span>
+            </div>
+            <div>
+              <h2>Built for mobility</h2>
+              <p>
+                <strong>Engineered to relocate.</strong> A platform confined to a single address is a platform confined
+                to a single mode of life. Pippin is being developed for portability: compact enough to store, practical
+                enough to transport, and operational upon deployment in any new environment.
+              </p>
+            </div>
+          </li>
 
-      <p>
-        <strong>Engineered to relocate.</strong> A platform confined to a single address is a platform confined
-        to a single mode of life. Pippin is being developed for portability: compact enough to store, practical
-        enough to transport, and operational upon deployment in any new environment.
-      </p>
-
-      <h2>Capability on demand</h2>
-
-      <p>
-        <strong>Form follows the mission.</strong> Different tasks impose different physical requirements —
-        reach, ground clearance, assistance, proximity. Pippin is designed to adapt its deployed configuration
-        to the work at hand. Capable when activated. Unobtrusive when not.
-      </p>
-    </article>
+          <li class="card" style="--c: var(--led-orange)">
+            <div class="card-meta" aria-hidden="true">
+              <span class="led-2x2"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i></span>
+              <span>04</span>
+            </div>
+            <div>
+              <h2>Capability on demand</h2>
+              <p>
+                <strong>Form follows the mission.</strong> Different tasks impose different physical requirements —
+                reach, ground clearance, assistance, proximity. Pippin is designed to adapt its deployed configuration
+                to the work at hand. Capable when activated. Unobtrusive when not.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
   </main>
 
-  <p class="coming-soon page-wrap">Coming soon</p>
-
-  <footer>
-    <div class="footer-inner page-wrap">
-      <span class="footer-brand">Pippin Robotics &copy; 2026</span>
-      <div class="footer-links">
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="status"><span class="status-led" aria-hidden="true"></span>Coming soon</p>
+      <p class="legal">
+        <svg class="mark" viewBox="0 0 172 216" width="13" height="16" aria-hidden="true" focusable="false">
+          <use href="#pippin-mark" />
+        </svg>
+        <span>Pippin Robotics &copy; 2026</span>
         <span>All rights reserved</span>
-      </div>
+      </p>
     </div>
   </footer>
 
   <script>
     (function () {
-      const toggle = document.querySelector('.menu-toggle');
-      const nav = document.getElementById('site-nav');
-      if (!toggle || !nav) return;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      function setOpen(open) {
-        nav.classList.toggle('is-open', open);
-        toggle.setAttribute('aria-expanded', open);
-        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      // Card LEDs switch on as each card scrolls into view.
+      var cards = document.querySelectorAll('.card');
+      if (!reduce && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-on');
+            io.unobserve(entry.target);
+          });
+        }, { threshold: 0.35 });
+        cards.forEach(function (card) { io.observe(card); });
+      } else {
+        cards.forEach(function (card) { card.classList.add('is-on'); });
       }
 
-      toggle.addEventListener('click', function () {
-        setOpen(!nav.classList.contains('is-open'));
-      });
+      // Hero mark: once it has powered on, one block at a time briefly flashes a colour.
+      if (reduce) return;
+      var blocks = document.querySelectorAll('.led-panel .on');
+      var colours = ['--led-blue', '--led-green', '--led-yellow', '--led-orange'];
+      var last = -1;
+      if (!blocks.length) return;
 
-      nav.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          setOpen(false);
-        });
-      });
+      function twinkle() {
+        var n;
+        do { n = Math.floor(Math.random() * blocks.length); } while (n === last && blocks.length > 1);
+        last = n;
+        var block = blocks[n];
+        block.style.fill = 'var(' + colours[Math.floor(Math.random() * colours.length)] + ')';
+        setTimeout(function () { block.style.fill = ''; }, 900);
+        setTimeout(twinkle, 1400 + Math.random() * 1600);
+      }
 
-      document.addEventListener('click', function (event) {
-        if (!nav.classList.contains('is-open')) return;
-        if (!nav.contains(event.target) && !toggle.contains(event.target)) {
-          setOpen(false);
-        }
-      });
+      setTimeout(twinkle, 2200);
     })();
   </script>
 </body>
