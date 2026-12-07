@@ -425,47 +425,30 @@
     }
 
     .site-footer .wrap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--s-4) var(--s-6);
-      padding-block: var(--s-6);
+      padding-block: var(--s-7) var(--s-6);
       font-size: 0.8125rem;
       color: var(--muted);
     }
 
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--s-2);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+    /* "Coming soon" as a dot-matrix LED sign, on the same grid as the 01-04 numerals */
+    .led-sign {
+      margin-bottom: var(--s-5);
+      overflow: hidden;
     }
 
-    .status-led {
-      width: 8px;
-      height: 8px;
-      border-radius: 1px;
-      background: var(--led-yellow);
+    .led-sign svg {
+      display: block;
+      width: 100%;
+      max-width: 558px;
+      height: auto;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .status-led {
-        animation: standby 2.4s step-end infinite;
-      }
+    .led-sign.is-live svg {
+      max-width: none;
     }
 
-    @keyframes standby {
-      0% {
-        opacity: 1;
-      }
-
-      75% {
-        opacity: 0.2;
-      }
+    .led-sign .on rect {
+      fill: var(--text);
     }
 
     .legal {
@@ -535,11 +518,6 @@
 
       .lede {
         font-size: 1.0625rem;
-      }
-
-      .site-footer .wrap {
-        flex-direction: column;
-        align-items: flex-start;
       }
     }
   </style>
@@ -664,7 +642,9 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="status"><span class="status-led" aria-hidden="true"></span>Coming soon</p>
+      <div class="led-sign" role="img" aria-label="Coming soon">
+        <svg viewBox="0 0 558 68" width="558" height="68" aria-hidden="true" focusable="false"><rect class="grid" width="558" height="68" fill="url(#px-grid)" /><g class="on"><rect x="20" y="10" width="8" height="8" rx="1" /><rect x="30" y="10" width="8" height="8" rx="1" /><rect x="40" y="10" width="8" height="8" rx="1" /><rect x="50" y="10" width="8" height="8" rx="1" /><rect x="20" y="20" width="8" height="8" rx="1" /><rect x="50" y="20" width="8" height="8" rx="1" /><rect x="20" y="30" width="8" height="8" rx="1" /><rect x="30" y="30" width="8" height="8" rx="1" /><rect x="40" y="30" width="8" height="8" rx="1" /><rect x="50" y="30" width="8" height="8" rx="1" /><rect x="20" y="40" width="8" height="8" rx="1" /><rect x="20" y="50" width="8" height="8" rx="1" /><rect x="90" y="10" width="8" height="8" rx="1" /><rect x="100" y="10" width="8" height="8" rx="1" /><rect x="110" y="10" width="8" height="8" rx="1" /><rect x="90" y="20" width="8" height="8" rx="1" /><rect x="90" y="30" width="8" height="8" rx="1" /><rect x="90" y="40" width="8" height="8" rx="1" /><rect x="90" y="50" width="8" height="8" rx="1" /><rect x="100" y="50" width="8" height="8" rx="1" /><rect x="110" y="50" width="8" height="8" rx="1" /><rect x="130" y="10" width="8" height="8" rx="1" /><rect x="140" y="10" width="8" height="8" rx="1" /><rect x="150" y="10" width="8" height="8" rx="1" /><rect x="130" y="20" width="8" height="8" rx="1" /><rect x="150" y="20" width="8" height="8" rx="1" /><rect x="130" y="30" width="8" height="8" rx="1" /><rect x="150" y="30" width="8" height="8" rx="1" /><rect x="130" y="40" width="8" height="8" rx="1" /><rect x="150" y="40" width="8" height="8" rx="1" /><rect x="130" y="50" width="8" height="8" rx="1" /><rect x="140" y="50" width="8" height="8" rx="1" /><rect x="150" y="50" width="8" height="8" rx="1" /><rect x="170" y="10" width="8" height="8" rx="1" /><rect x="210" y="10" width="8" height="8" rx="1" /><rect x="170" y="20" width="8" height="8" rx="1" /><rect x="180" y="20" width="8" height="8" rx="1" /><rect x="200" y="20" width="8" height="8" rx="1" /><rect x="210" y="20" width="8" height="8" rx="1" /><rect x="170" y="30" width="8" height="8" rx="1" /><rect x="190" y="30" width="8" height="8" rx="1" /><rect x="210" y="30" width="8" height="8" rx="1" /><rect x="170" y="40" width="8" height="8" rx="1" /><rect x="210" y="40" width="8" height="8" rx="1" /><rect x="170" y="50" width="8" height="8" rx="1" /><rect x="210" y="50" width="8" height="8" rx="1" /><rect x="230" y="10" width="8" height="8" rx="1" /><rect x="240" y="10" width="8" height="8" rx="1" /><rect x="250" y="10" width="8" height="8" rx="1" /><rect x="240" y="20" width="8" height="8" rx="1" /><rect x="240" y="30" width="8" height="8" rx="1" /><rect x="240" y="40" width="8" height="8" rx="1" /><rect x="230" y="50" width="8" height="8" rx="1" /><rect x="240" y="50" width="8" height="8" rx="1" /><rect x="250" y="50" width="8" height="8" rx="1" /><rect x="270" y="10" width="8" height="8" rx="1" /><rect x="300" y="10" width="8" height="8" rx="1" /><rect x="270" y="20" width="8" height="8" rx="1" /><rect x="280" y="20" width="8" height="8" rx="1" /><rect x="300" y="20" width="8" height="8" rx="1" /><rect x="270" y="30" width="8" height="8" rx="1" /><rect x="290" y="30" width="8" height="8" rx="1" /><rect x="300" y="30" width="8" height="8" rx="1" /><rect x="270" y="40" width="8" height="8" rx="1" /><rect x="300" y="40" width="8" height="8" rx="1" /><rect x="270" y="50" width="8" height="8" rx="1" /><rect x="300" y="50" width="8" height="8" rx="1" /><rect x="320" y="10" width="8" height="8" rx="1" /><rect x="330" y="10" width="8" height="8" rx="1" /><rect x="340" y="10" width="8" height="8" rx="1" /><rect x="320" y="20" width="8" height="8" rx="1" /><rect x="320" y="30" width="8" height="8" rx="1" /><rect x="340" y="30" width="8" height="8" rx="1" /><rect x="320" y="40" width="8" height="8" rx="1" /><rect x="340" y="40" width="8" height="8" rx="1" /><rect x="320" y="50" width="8" height="8" rx="1" /><rect x="330" y="50" width="8" height="8" rx="1" /><rect x="340" y="50" width="8" height="8" rx="1" /><rect x="380" y="10" width="8" height="8" rx="1" /><rect x="390" y="10" width="8" height="8" rx="1" /><rect x="400" y="10" width="8" height="8" rx="1" /><rect x="380" y="20" width="8" height="8" rx="1" /><rect x="380" y="30" width="8" height="8" rx="1" /><rect x="390" y="30" width="8" height="8" rx="1" /><rect x="400" y="30" width="8" height="8" rx="1" /><rect x="400" y="40" width="8" height="8" rx="1" /><rect x="380" y="50" width="8" height="8" rx="1" /><rect x="390" y="50" width="8" height="8" rx="1" /><rect x="400" y="50" width="8" height="8" rx="1" /><rect x="420" y="10" width="8" height="8" rx="1" /><rect x="430" y="10" width="8" height="8" rx="1" /><rect x="440" y="10" width="8" height="8" rx="1" /><rect x="420" y="20" width="8" height="8" rx="1" /><rect x="440" y="20" width="8" height="8" rx="1" /><rect x="420" y="30" width="8" height="8" rx="1" /><rect x="440" y="30" width="8" height="8" rx="1" /><rect x="420" y="40" width="8" height="8" rx="1" /><rect x="440" y="40" width="8" height="8" rx="1" /><rect x="420" y="50" width="8" height="8" rx="1" /><rect x="430" y="50" width="8" height="8" rx="1" /><rect x="440" y="50" width="8" height="8" rx="1" /><rect x="460" y="10" width="8" height="8" rx="1" /><rect x="470" y="10" width="8" height="8" rx="1" /><rect x="480" y="10" width="8" height="8" rx="1" /><rect x="460" y="20" width="8" height="8" rx="1" /><rect x="480" y="20" width="8" height="8" rx="1" /><rect x="460" y="30" width="8" height="8" rx="1" /><rect x="480" y="30" width="8" height="8" rx="1" /><rect x="460" y="40" width="8" height="8" rx="1" /><rect x="480" y="40" width="8" height="8" rx="1" /><rect x="460" y="50" width="8" height="8" rx="1" /><rect x="470" y="50" width="8" height="8" rx="1" /><rect x="480" y="50" width="8" height="8" rx="1" /><rect x="500" y="10" width="8" height="8" rx="1" /><rect x="530" y="10" width="8" height="8" rx="1" /><rect x="500" y="20" width="8" height="8" rx="1" /><rect x="510" y="20" width="8" height="8" rx="1" /><rect x="530" y="20" width="8" height="8" rx="1" /><rect x="500" y="30" width="8" height="8" rx="1" /><rect x="520" y="30" width="8" height="8" rx="1" /><rect x="530" y="30" width="8" height="8" rx="1" /><rect x="500" y="40" width="8" height="8" rx="1" /><rect x="530" y="40" width="8" height="8" rx="1" /><rect x="500" y="50" width="8" height="8" rx="1" /><rect x="530" y="50" width="8" height="8" rx="1" /></g></svg>
+      </div>
       <p class="legal">
         <svg class="mark" viewBox="0 0 172 216" width="13" height="16" aria-hidden="true" focusable="false">
           <use href="#pippin-mark" />
@@ -752,6 +732,65 @@
           }).observe(rule);
         }
         setTimeout(lap, 1600);
+      }
+
+      // Footer sign: the message scrolls across the dot-matrix strip like an LED ticker,
+      // one column per tick. Its pixels are read from the static sign in the markup.
+      var sign = document.querySelector('.led-sign svg');
+      if (sign) {
+        var svgNS = 'http://www.w3.org/2000/svg';
+        var lights = sign.querySelector('.on');
+        var grid = sign.querySelector('.grid');
+        var lit = [].map.call(lights.querySelectorAll('rect'), function (r) {
+          return [Math.round(r.x.baseVal.value / 10) - 2, Math.round(r.y.baseVal.value / 10)];
+        });
+        var msgCols = lit.reduce(function (max, px) { return Math.max(max, px[0] + 1); }, 0);
+        var period = msgCols + 16;
+        var shift = period - 2;
+        var signCols = 0;
+        var signOnScreen = true;
+
+        var layoutSign = function () {
+          var cols = Math.floor((sign.parentNode.clientWidth + 2) / 10);
+          if (cols < 8 || cols === signCols) return;
+          signCols = cols;
+          var w = cols * 10 - 2;
+          sign.setAttribute('viewBox', '0 0 ' + w + ' 68');
+          sign.setAttribute('width', w);
+          sign.style.width = w + 'px';
+          grid.setAttribute('width', w);
+          lights.textContent = '';
+          for (var k = 0, copies = Math.ceil(cols / period) + 2; k < copies; k++) {
+            lit.forEach(function (px) {
+              var r = document.createElementNS(svgNS, 'rect');
+              r.setAttribute('x', (k * period + px[0]) * 10);
+              r.setAttribute('y', px[1] * 10);
+              r.setAttribute('width', 8);
+              r.setAttribute('height', 8);
+              r.setAttribute('rx', 1);
+              lights.appendChild(r);
+            });
+          }
+          lights.setAttribute('transform', 'translate(' + -shift * 10 + ' 0)');
+        };
+
+        var tickSign = function () {
+          if (signOnScreen && !document.hidden) {
+            shift = (shift + 1) % period;
+            lights.setAttribute('transform', 'translate(' + -shift * 10 + ' 0)');
+          }
+          setTimeout(tickSign, 90);
+        };
+
+        sign.parentNode.classList.add('is-live');
+        layoutSign();
+        window.addEventListener('resize', layoutSign);
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            signOnScreen = entries[0].isIntersecting;
+          }).observe(sign);
+        }
+        setTimeout(tickSign, 600);
       }
 
       // Hero mark: once it has powered on, one block at a time briefly flashes a colour.
